@@ -1,0 +1,41 @@
+/* =====================================================================
+ * 废墟突袭 FPS Demo —— HUD 与界面样式
+ * ===================================================================== */
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",sans-serif;cursor:default;}
+#game{position:fixed;inset:0;}
+/* ---------- HUD ---------- */
+#hud{position:fixed;inset:0;pointer-events:none;user-select:none;}
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;}
+#crosshair::before,#crosshair::after{content:"";position:absolute;background:rgba(255,255,255,.85);box-shadow:0 0 3px #000;}
+#crosshair::before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%);}
+#crosshair::after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%);}
+#hitmarker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);width:20px;height:20px;opacity:0;transition:opacity .25s;}
+#hitmarker::before,#hitmarker::after{content:"";position:absolute;background:#ff4444;}
+#hitmarker::before{left:50%;top:0;width:3px;height:100%;transform:translateX(-50%);}
+#hitmarker::after{top:50%;left:0;height:3px;width:100%;transform:translateY(-50%);}
+.panel{position:absolute;background:rgba(10,12,10,.55);border:1px solid rgba(120,200,120,.35);border-radius:6px;padding:10px 14px;color:#e8ffe8;backdrop-filter:blur(2px);}
+#healthPanel{left:24px;bottom:24px;width:260px;}
+#hpBarWrap{height:14px;background:rgba(255,255,255,.12);border-radius:7px;overflow:hidden;margin-top:6px;}
+#hpBar{height:100%;width:100%;background:linear-gradient(90deg,#39c46a,#7dff9e);transition:width .15s;}
+#hpText{font-size:13px;letter-spacing:1px;}
+#ammoPanel{right:24px;bottom:24px;text-align:right;min-width:170px;}
+#ammoBig{font-size:34px;font-weight:bold;font-family:Consolas,monospace;line-height:1;}
+#ammoSmall{font-size:14px;color:#9fbf9f;}
+#killPanel{right:24px;top:20px;text-align:right;}
+#killBig{font-size:26px;font-weight:bold;color:#ffd76e;}
+#wavePanel{left:24px;top:20px;}
+#waveBig{font-size:22px;font-weight:bold;color:#7ec8ff;}
+#dmgVignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(255,0,0,.55) 100%);opacity:0;transition:opacity .3s;}
+#reloadTip{position:absolute;left:50%;top:58%;transform:translateX(-50%);color:#ffcf66;font-size:16px;text-shadow:0 0 4px #000;opacity:0;}
+#killFeed{position:absolute;left:50%;top:12%;transform:translateX(-50%);color:#ffd76e;font-size:18px;text-shadow:0 0 6px #000;opacity:0;font-weight:bold;}
+#msgCenter{position:absolute;left:50%;top:38%;transform:translateX(-50%);color:#fff;font-size:26px;font-weight:bold;text-shadow:0 0 8px #000;opacity:0;transition:opacity .4s;text-align:center;}
+/* ---------- 菜单 / 结束界面 ---------- */
+#overlay{position:fixed;inset:0;background:rgba(4,6,4,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#dfe8df;z-index:10;cursor:pointer;}
+#overlay h1{font-size:44px;margin:0 0 6px;color:#ffdf8a;letter-spacing:6px;text-shadow:0 0 18px rgba(255,180,60,.4);}
+#overlay h2{font-size:16px;font-weight:normal;color:#8aa08a;margin:0 0 28px;letter-spacing:2px;}
+#overlay .keys{font-size:14px;line-height:2;color:#b8c8b8;border:1px solid rgba(140,180,140,.3);border-radius:8px;padding:14px 34px;background:rgba(20,26,20,.6);}
+#overlay .keys b{color:#ffe9a8;display:inline-block;width:110px;}
+#overlay .go{margin-top:30px;font-size:20px;color:#9fffb0;animation:blink 1.4s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+#overlay.hidden{display:none;}
+#finalStats{font-size:20px;color:#ffd76e;margin-bottom:14px;}

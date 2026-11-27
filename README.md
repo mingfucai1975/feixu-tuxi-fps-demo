@@ -1,8 +1,34 @@
 # 废墟突袭 FPS Demo 🎯
 
-> **这是一个 Demo** —— 用 Three.js 从零编写的单文件第一人称射击游戏演示，所有代码整合在一个 `index.html` 中，双击即可在浏览器运行，无需安装任何依赖。
+> **这是一个 Demo** —— 用 Three.js 从零编写的第一人称射击游戏演示，代码按模块拆分成独立的 `.js` / `.css` 源码文件，便于阅读、修改和二次开发。
 
-![游戏类型](https://img.shields.io/badge/类型-FPS_射击-blue) ![引擎](https://img.shields.io/badge/引擎-Three.js_r128-red) ![依赖](https://img.shields.io/badge/依赖-零外部资源-green)
+![游戏类型](https://img.shields.io/badge/类型-FPS_射击-blue) ![引擎](https://img.shields.io/badge/引擎-Three.js_r128-red) ![依赖](https://img.shields.io/badge/依赖-零外部资源-green) ![许可](https://img.shields.io/badge/License-MIT-yellow)
+
+## 📁 代码结构（源码版）
+
+```
+.
+├── index.html              # 页面入口：HUD 结构 + 按顺序加载源码
+├── standalone.html         # 单文件整合版（全部代码内联，方便离线双击运行/分享）
+├── css/
+│   └── style.css           # HUD、准星、菜单与结算界面样式
+├── js/
+│   ├── core.js             # 场景/渲染器/相机、共享状态容器、AABB 碰撞工具
+│   ├── materials.js        # Canvas 程序化贴图 + PBR 材质库
+│   ├── audio.js            # WebAudio 实时合成音效（枪声/爆炸/装弹/脚步等）
+│   ├── hud.js              # HUD 数值、命中提示、消息播报、结算与指针锁定
+│   ├── effects.js          # 粒子、曳光弹、弹壳、弹痕、爆炸与连锁殉爆
+│   ├── world.js            # 废弃工业园区场景搭建（含可进入的中央厂房）
+│   ├── player.js           # 第一人称移动、跳跃、碰撞、受伤与回血
+│   ├── weapon.js           # AK-47 模型、射击、装弹、后坐力、枪口火焰
+│   ├── enemy.js            # 敌人模型与 AI 状态机（巡逻/追击/躲避攻击/搜索）
+│   ├── waves.js            # 波次生成、清波补给与推进
+│   └── main.js             # 输入绑定、初始化、主循环
+├── LICENSE                 # MIT
+└── README.md
+```
+
+**为什么用经典 `<script>` 而不是 ES Module？** 为了让 `index.html` 双击（`file://`）也能直接跑 —— ES Module 在 `file://` 下会被浏览器 CORS 拦截，而经典脚本不会。各模块通过 `window.FPS` 命名空间共享状态，按 `index.html` 中的顺序加载即可。
 
 ## 🎮 游戏简介
 
@@ -29,22 +55,24 @@
 
 ## 🔧 技术要点
 
-- **零资源依赖**：混凝土/锈蚀/木箱等贴图全部由 Canvas 程序化生成
-- **零音频文件**：枪声、爆炸、装弹等音效全部由 WebAudio 实时合成
-- **碰撞系统**：AABB 分轴碰撞 + 台阶自动攀登规则
+- **零资源依赖**：混凝土/锈蚀/木箱等贴图全部由 Canvas 程序化生成；音效全部由 WebAudio 合成
+- **碰撞系统**：AABB 分轴碰撞 + 0.4m 台阶自动攀登规则
 - **渲染**：PCFSoft 阴影、ACES 色调映射、雾效、三套粒子系统（火花/血雾/爆炸烟尘）
 
 ## 🚀 运行方式
 
-**方式一**：直接双击 `index.html` 用浏览器打开（推荐 Chrome / Edge）。
+**方式一**：双击 `index.html`（源码版）或 `standalone.html`（单文件版）用浏览器打开 —— 推荐 Chrome / Edge，需联网加载 Three.js CDN。
 
-**方式二**（本地服务器）：
+**方式二**（本地服务器，推荐）：
 
 ```bash
 npx serve .
 ```
 
-然后在浏览器打开提示的地址，点击画面锁定鼠标即可开始。
+**方式三**：直接打开在线试玩地址
+https://mingfucai1975.github.io/feixu-tuxi-fps-demo/
+
+点击画面锁定鼠标即可开始。
 
 ## 📄 许可
 
